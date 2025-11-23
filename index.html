@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buvuma Palm Resort - Admin Demo</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- AOS for smooth animations -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <!-- SweetAlert2 -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.12/dist/sweetalert2.min.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{--brand:#0d6efd;--muted:#6c757d}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial; background:#f6f9fc}
+    .sidebar{min-height:100vh;background:linear-gradient(180deg, #ffffff 0%, #eef6ff 100%);border-right:1px solid rgba(13,110,253,0.06)}
+    .brand{font-weight:700;letter-spacing:0.2px}
+    .card-compact{border-radius:14px;box-shadow:0 6px 20px rgba(13,110,253,0.06)}
+    .nav-link.active{background:linear-gradient(90deg, rgba(13,110,253,0.08), rgba(13,110,253,0.02));border-radius:10px;color:var(--brand)!important}
+    .stat-value{font-size:1.5rem;font-weight:700}
+    .room-card img{height:140px;object-fit:cover;border-top-left-radius:12px;border-top-right-radius:12px}
+    .table-actions i{cursor:pointer}
+    .footer-small{font-size:0.85rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+
+<div class="container-fluid">
+  <div class="row g-0">
+    <!-- SIDEBAR -->
+    <aside class="col-12 col-md-3 col-lg-2 sidebar p-3" data-aos="fade-right">
+      <div class="d-flex align-items-center gap-2 mb-4">
+        <i class="fa-solid fa-palm-tree fa-2x text-warning"></i>
+        <div>
+          <div class="brand">Buvuma Palm Resort</div>
+          <div class="footer-small">Admin Panel Demo</div>
+        </div>
+      </div>
+
+      <nav class="nav flex-column">
+        <a class="nav-link active" href="#dashboard" data-bs-toggle="tab"><i class="fa-solid fa-gauge me-2"></i> Dashboard</a>
+        <a class="nav-link" href="#rooms" data-bs-toggle="tab"><i class="fa-solid fa-bed me-2"></i> Rooms</a>
+        <a class="nav-link" href="#restaurant" data-bs-toggle="tab"><i class="fa-solid fa-utensils me-2"></i> Restaurant</a>
+        <a class="nav-link" href="#bar" data-bs-toggle="tab"><i class="fa-solid fa-cocktail me-2"></i> Bar</a>
+        <a class="nav-link" href="#expenses" data-bs-toggle="tab"><i class="fa-solid fa-file-invoice-dollar me-2"></i> Expenses</a>
+        <a class="nav-link" href="#salaries" data-bs-toggle="tab"><i class="fa-solid fa-money-bill-wave me-2"></i> Salaries</a>
+        <a class="nav-link" href="#about" data-bs-toggle="tab"><i class="fa-solid fa-info-circle me-2"></i> About Us</a>
+        <a class="nav-link" href="#contact" data-bs-toggle="tab"><i class="fa-solid fa-envelope me-2"></i> Contact</a>
+      </nav>
+
+      <hr>
+      <div class="mt-3">
+        <button id="btn-signout" class="btn btn-outline-danger btn-sm w-100"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+      </div>
+
+      <div class="mt-4 footer-small">Tip: This demo front-end uses localStorage to simulate data. Integration points are marked with comments.</div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="col-12 col-md-9 col-lg-10 p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Admin Dashboard</h3>
+        <div>
+          <button class="btn btn-outline-primary me-2" id="btn-print"><i class="fa-solid fa-print"></i> Print</button>
+          <button class="btn btn-primary" id="btn-add-room"><i class="fa-solid fa-plus me-2"></i> Add Room</button>
+        </div>
+      </div>
+
+      <div class="tab-content">
+        <!-- DASHBOARD TAB -->
+        <div class="tab-pane fade show active" id="dashboard">
+          <div class="row g-3">
+            <div class="col-12 col-md-8">
+              <div class="card card-compact p-3 mb-3" data-aos="fade-up">
+                <div class="d-flex align-items-center justify-content-between">
+                  <h5 class="mb-0">Overview</h5>
+                  <div class="footer-small">Welcome back, <span id="admin-name">Manager</span></div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-6 col-lg-3 mb-2">
+                    <div class="p-3 bg-white rounded-3 h-100">
+                      <div class="text-uppercase text-muted small">Rooms</div>
+                      <div class="stat-value" id="stat-rooms">0</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-lg-3 mb-2">
+                    <div class="p-3 bg-white rounded-3 h-100">
+                      <div class="text-uppercase text-muted small">Bookings</div>
+                      <div class="stat-value" id="stat-bookings">0</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-lg-3 mb-2">
+                    <div class="p-3 bg-white rounded-3 h-100">
+                      <div class="text-uppercase text-muted small">Restaurant Sales</div>
+                      <div class="stat-value" id="stat-rest-sales">UGX 0</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-lg-3 mb-2">
+                    <div class="p-3 bg-white rounded-3 h-100">
+                      <div class="text-uppercase text-muted small">Bar Sales</div>
+                      <div class="stat-value" id="stat-bar-sales">UGX 0</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-3">
+                  <canvas id="overviewChart" height="120"></canvas>
+                </div>
+              </div>
+
+              <div class="card card-compact p-3" data-aos="fade-up" data-aos-delay="100">
+                <h5>Recent Activity</h5>
+                <ul class="list-group list-group-flush mt-2" id="activity-list">
+                  <!-- populated by JS -->
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right column summary -->
+            <div class="col-12 col-md-4">
+              <div class="card p-3 card-compact mb-3" data-aos="fade-left">
+                <h6 class="mb-3">Quick Actions</h6>
+                <div class="d-grid gap-2">
+                  <button class="btn btn-outline-success" id="quick-room-btn"><i class="fa-solid fa-bed me-2"></i> Add Room</button>
+                  <button class="btn btn-outline-warning" id="quick-rest-btn"><i class="fa-solid fa-utensils me-2"></i> Add Menu Item</button>
+                  <button class="btn btn-outline-info" id="quick-exp-btn"><i class="fa-solid fa-file-invoice-dollar me-2"></i> New Expense</button>
+                </div>
+              </div>
+
+              <div class="card p-3 card-compact" data-aos="fade-left" data-aos-delay="100">
+                <h6>Top Rooms</h6>
+                <div id="top-rooms" class="mt-2">
+                  <!-- room items -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ROOMS TAB -->
+        <div class="tab-pane fade" id="rooms">
+          <div class="card p-3 card-compact" data-aos="fade-up">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0">Rooms Management</h5>
+              <div>
+                <input id="search-room" class="form-control form-control-sm d-inline-block" style="width:220px" placeholder="Search rooms...">
+              </div>
+            </div>
+
+            <div id="rooms-grid" class="row g-3">
+              <!-- room cards inserted here -->
+            </div>
+
+            <hr>
+            <h6 class="mt-3">All Rooms (table)</h6>
+            <div class="table-responsive">
+              <table class="table table-hover mt-2" id="rooms-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Image</th>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Price (UGX)</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESTAURANT TAB -->
+        <div class="tab-pane fade" id="restaurant">
+          <div class="card p-3 card-compact" data-aos="fade-up">
+            <h5>Restaurant - Menu & Stock</h5>
+            <p class="text-muted">Add menu items, manage stock levels and record sales.</p>
+
+            <div class="row">
+              <div class="col-12 col-md-6">
+                <h6>Menu</h6>
+                <ul class="list-group" id="menu-list"></ul>
+              </div>
+              <div class="col-12 col-md-6">
+                <h6>Quick Add Menu Item</h6>
+                <form id="menu-form" class="row g-2">
+                  <div class="col-12"><input class="form-control" id="menu-name" placeholder="Item name"></div>
+                  <div class="col-6"><input class="form-control" id="menu-price" placeholder="Price"></div>
+                  <div class="col-6"><input class="form-control" id="menu-stock" placeholder="Stock qty"></div>
+                  <div class="col-12"><button class="btn btn-success">Add Item</button></div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAR TAB -->
+        <div class="tab-pane fade" id="bar">
+          <div class="card p-3 card-compact" data-aos="fade-up">
+            <h5>Bar - Sales & Inventory</h5>
+            <p class="text-muted">Record bar sales and manage inventory.</p>
+            <div id="bar-list" class="list-group"></div>
+          </div>
+        </div>
+
+        <!-- EXPENSES TAB -->
+        <div class="tab-pane fade" id="expenses">
+          <div class="card p-3 card-compact" data-aos="fade-up">
+            <h5>Expenses</h5>
+            <form id="expense-form" class="row g-2">
+              <div class="col-md-6"><input class="form-control" id="exp-title" placeholder="Expense title"></div>
+              <div class="col-md-4"><input class="form-control" id="exp-amount" placeholder="Amount"></div>
+              <div class="col-md-2"><button class="btn btn-danger">Add Expense</button></div>
+            </form>
+
+            <div class="mt-3">
+              <ul class="list-group" id="expense-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- SALARIES TAB -->
+        <div class="tab-pane fade" id="salaries">
+          <div class="card p-3 card-compact" data-aos="fade-up">
+            <h5>Salaries</h5>
+            <p class="text-muted">Manage staff salaries and generate simple payslips.</p>
+            <button class="btn btn-outline-primary mb-3" id="add-salary-btn">Add Salary</button>
+            <div id="salary-list" class="list-group"></div>
+          </div>
+        </div>
+
+        <!-- ABOUT -->
+        <div class="tab-pane fade" id="about">
+          <div class="card p-3 card-compact" data-aos="fade-up">
+            <h5>About Buvuma Palm Resort</h5>
+            <p class="text-muted">This is a modern admin demo UI built with Bootstrap, FontAwesome, AOS, Chart.js and SweetAlert2. Replace this with real content in your backend.</p>
+          </div>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="tab-pane fade" id="contact">
+          <div class="card p-3 card-compact" data-aos="fade-up">
+            <h5>Contact</h5>
+            <p class="mb-1">Email: info@buvumapalm.example</p>
+            <p class="mb-1">Phone: +256 700 000000</p>
+            <p class="mb-0">Address: Namaganda Plaza, Kampala</p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+
+<!-- ROOM MODAL -->
+<div class="modal fade" id="roomModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add / Edit Room</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="room-form" class="row g-2">
+          <input type="hidden" id="room-id">
+          <div class="col-md-6"><input class="form-control" id="room-title" placeholder="Room title (e.g. Deluxe Suite)"></div>
+          <div class="col-md-6"><input class="form-control" id="room-type" placeholder="Type (Single/Double/Suite)"></div>
+          <div class="col-md-4"><input class="form-control" id="room-price" placeholder="Price (UGX)"></div>
+          <div class="col-md-4"><input class="form-control" id="room-capacity" placeholder="Capacity"></div>
+          <div class="col-md-4"><input class="form-control" id="room-image" placeholder="Image URL (optional)"></div>
+          <div class="col-12"><textarea id="room-desc" class="form-control" placeholder="Description"></textarea></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary" id="save-room">Save Room</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- BOOTSTRAP & DEPENDENCIES -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<!-- AOS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.12/dist/sweetalert2.all.min.js"></script>
+
+<script>
+AOS.init();
+
+// ---------- Simple simulated DB using localStorage ----------
+const DB = {
+  roomsKey: 'bpr_rooms_v1',
+  menuKey: 'bpr_menu_v1',
+  barKey: 'bpr_bar_v1',
+  expensesKey: 'bpr_exp_v1',
+  salariesKey: 'bpr_sal_v1',
+
+  get(k){return JSON.parse(localStorage.getItem(k)||'[]')},
+  set(k,v){localStorage.setItem(k, JSON.stringify(v))}
+}
+
+// seed sample data if empty
+if(DB.get(DB.roomsKey).length===0){
+  DB.set(DB.roomsKey, [
+    {id:1,title:'Ocean View Suite',type:'Suite',price:400000,capacity:4,image:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c',desc:'Large suite with private balcony.'},
+    {id:2,title:'Garden Room',type:'Double',price:180000,capacity:2,image:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2',desc:'Cozy room facing the garden.'}
+  ])
+}
+if(DB.get(DB.menuKey).length===0){
+  DB.set(DB.menuKey,[{id:1,name:'Grilled Tilapia',price:25000,stock:10},{id:2,name:'Matoke & Beef',price:18000,stock:8}])
+}
+if(DB.get(DB.barKey).length===0){DB.set(DB.barKey, [{id:1,name:'Beer - Local',price:6000,stock:30}])}
+
+// ---------- Helpers ----------
+function uid(){return Date.now()+Math.floor(Math.random()*99)}
+function money(x){return new Intl.NumberFormat('en-UG').format(x)}
+function addActivity(text){
+  const acts = JSON.parse(localStorage.getItem('bpr_activity_v1')||'[]')
+  acts.unshift({time:new Date().toISOString(),text});
+  localStorage.setItem('bpr_activity_v1', JSON.stringify(acts.slice(0,10)))
+  renderActivity()
+}
+
+// ---------- Render functions ----------
+function renderStats(){
+  const rooms = DB.get(DB.roomsKey)
+  const menu = DB.get(DB.menuKey)
+  const bar = DB.get(DB.barKey)
+  const expenses = DB.get(DB.expensesKey)
+  document.getElementById('stat-rooms').textContent = rooms.length
+  document.getElementById('stat-bookings').textContent = 0
+  const restSales = menu.reduce((s,i)=>s + (i.sales||0 || 0),0)
+  const barSales = bar.reduce((s,i)=>s + (i.sales||0 || 0),0)
+  document.getElementById('stat-rest-sales').textContent = 'UGX ' + money(restSales)
+  document.getElementById('stat-bar-sales').textContent = 'UGX ' + money(barSales)
+}
+
+function renderRooms(){
+  const rooms = DB.get(DB.roomsKey)
+  const grid = document.getElementById('rooms-grid')
+  const tbody = document.querySelector('#rooms-table tbody')
+  grid.innerHTML = ''
+  tbody.innerHTML = ''
+  rooms.forEach((r, i)=>{
+    const img = r.image || 'https://images.unsplash.com/photo-1505691723518-36a3a82c8a5a'
+    const col = document.createElement('div'); col.className='col-12 col-md-6 col-lg-4'
+    col.innerHTML = `
+      <div class="card room-card card-compact">
+        <img src="${img}" class="w-100">
+        <div class="p-3">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h6 class="mb-1">${r.title}</h6>
+              <div class="text-muted small">${r.type} • Capacity: ${r.capacity}</div>
+            </div>
+            <div class="text-end">
+              <div class="stat-value">UGX ${money(r.price)}</div>
+            </div>
+          </div>
+          <p class="mt-2 mb-1">${r.desc || ''}</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary btn-edit-room" data-id="${r.id}"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-sm btn-outline-danger btn-del-room" data-id="${r.id}"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      </div>
+    `
+    grid.appendChild(col)
+
+    const tr = document.createElement('tr')
+    tr.innerHTML = `
+      <td>${i+1}</td>
+      <td><img src="${img}&w=80" style="height:48px;object-fit:cover;border-radius:6px"></td>
+      <td>${r.title}</td>
+      <td>${r.type}</td>
+      <td>${money(r.price)}</td>
+      <td class="table-actions">
+        <i class="fa-solid fa-pen text-primary me-2 btn-edit-room" data-id="${r.id}"></i>
+        <i class="fa-solid fa-trash text-danger btn-del-room" data-id="${r.id}"></i>
+      </td>
+    `
+    tbody.appendChild(tr)
+  })
+}
+
+function renderActivity(){
+  const acts = JSON.parse(localStorage.getItem('bpr_activity_v1')||'[]')
+  const el = document.getElementById('activity-list')
+  el.innerHTML = ''
+  acts.forEach(a=>{
+    const li = document.createElement('li')
+    li.className='list-group-item small'
+    li.innerHTML = `<strong>${new Date(a.time).toLocaleString()}</strong><br>${a.text}`
+    el.appendChild(li)
+  })
+}
+
+function renderMenu(){
+  const menu = DB.get(DB.menuKey)
+  const list = document.getElementById('menu-list')
+  list.innerHTML = ''
+  menu.forEach(m=>{
+    const li = document.createElement('li')
+    li.className='list-group-item d-flex justify-content-between align-items-center'
+    li.innerHTML = `<div><strong>${m.name}</strong><div class="small text-muted">Stock: ${m.stock}</div></div><div>UGX ${money(m.price)}</div>`
+    list.appendChild(li)
+  })
+}
+
+function renderBar(){
+  const bar = DB.get(DB.barKey)
+  const el = document.getElementById('bar-list')
+  el.innerHTML = ''
+  bar.forEach(b=>{
+    const item = document.createElement('div')
+    item.className='list-group-item d-flex justify-content-between align-items-center'
+    item.innerHTML = `<div><strong>${b.name}</strong><div class='small text-muted'>Stock: ${b.stock}</div></div><div>UGX ${money(b.price)}</div>`
+    el.appendChild(item)
+  })
+}
+
+function renderExpenses(){
+  const ex = DB.get(DB.expensesKey)
+  const list = document.getElementById('expense-list')
+  list.innerHTML = ''
+  ex.forEach((e)=>{
+    const li = document.createElement('li')
+    li.className='list-group-item d-flex justify-content-between align-items-center'
+    li.innerHTML = `<div>${e.title}</div><div>UGX ${money(e.amount)}</div>`
+    list.appendChild(li)
+  })
+}
+
+function renderTopRooms(){
+  const rooms = DB.get(DB.roomsKey).slice(0,3)
+  const el = document.getElementById('top-rooms')
+  el.innerHTML = ''
+  rooms.forEach(r=>{
+    const d = document.createElement('div')
+    d.className='d-flex align-items-center gap-2 mb-2'
+    d.innerHTML = `<img src="${r.image}&w=80" style="height:48px;object-fit:cover;border-radius:8px"><div><strong>${r.title}</strong><div class='small text-muted'>${r.type}</div></div>`
+    el.appendChild(d)
+  })
+}
+
+// ---------- Events & CRUD ----------
+function bindEvents(){
+  document.getElementById('btn-add-room').addEventListener('click', ()=>{
+    openRoomModal()
+  })
+  document.getElementById('quick-room-btn').addEventListener('click', ()=>openRoomModal())
+
+  // save room
+  document.getElementById('save-room').addEventListener('click', ()=>{
+    const id = document.getElementById('room-id').value
+    const title = document.getElementById('room-title').value.trim()
+    if(!title){Swal.fire('Validation','Please supply a room title','warning');return}
+    const rooms = DB.get(DB.roomsKey)
+    if(id){
+      // update
+      const idx = rooms.findIndex(r=>r.id==id)
+      rooms[idx] = {...rooms[idx], title, type:document.getElementById('room-type').value, price:parseInt(document.getElementById('room-price').value||0), capacity:document.getElementById('room-capacity').value, image:document.getElementById('room-image').value, desc:document.getElementById('room-desc').value}
+      DB.set(DB.roomsKey, rooms)
+      addActivity(`Updated room ${title}`)
+      Swal.fire('Saved','Room updated','success')
+    } else {
+      const newRoom = {id:uid(), title, type:document.getElementById('room-type').value, price:parseInt(document.getElementById('room-price').value||0), capacity:document.getElementById('room-capacity').value, image:document.getElementById('room-image').value, desc:document.getElementById('room-desc').value}
+      rooms.push(newRoom)
+      DB.set(DB.roomsKey, rooms)
+      addActivity(`Added room ${title}`)
+      Swal.fire('Saved','Room added','success')
+    }
+    var modal = bootstrap.Modal.getInstance(document.getElementById('roomModal'))
+    modal.hide()
+    refreshAll()
+  })
+
+  // delegate edit / delete
+  document.addEventListener('click', (e)=>{
+    if(e.target.closest('.btn-edit-room')){
+      const id = e.target.closest('[data-id]').dataset.id
+      editRoom(id)
+    }
+    if(e.target.closest('.btn-del-room')){
+      const id = e.target.closest('[data-id]').dataset.id
+      deleteRoom(id)
+    }
+  })
+
+  // menu add
+  document.getElementById('menu-form').addEventListener('submit', (ev)=>{
+    ev.preventDefault()
+    const name = document.getElementById('menu-name').value.trim()
+    const price = parseInt(document.getElementById('menu-price').value)||0
+    const stock = parseInt(document.getElementById('menu-stock').value)||0
+    if(!name){Swal.fire('Validation','Add item name','warning');return}
+    const menu = DB.get(DB.menuKey)
+    menu.push({id:uid(),name,price,stock})
+    DB.set(DB.menuKey, menu)
+    addActivity(`Added menu item ${name}`)
+    document.getElementById('menu-form').reset()
+    refreshAll()
+  })
+
+  // expenses add
+  document.getElementById('expense-form').addEventListener('submit', (ev)=>{
+    ev.preventDefault();
+    const title = document.getElementById('exp-title').value.trim()
+    const amount = parseInt(document.getElementById('exp-amount').value)||0
+    if(!title){Swal.fire('Validation','Provide expense title','warning');return}
+    const ex = DB.get(DB.expensesKey)
+    ex.push({id:uid(),title,amount})
+    DB.set(DB.expensesKey, ex)
+    addActivity(`Recorded expense ${title} (UGX ${money(amount)})`)
+    document.getElementById('expense-form').reset();renderExpenses();renderStats()
+  })
+
+  // print
+  document.getElementById('btn-print').addEventListener('click', ()=>window.print())
+
+  // signout - just clear demo localStorage for demo
+  document.getElementById('btn-signout').addEventListener('click', ()=>{
+    Swal.fire({title:'Sign out',text:'Simulated sign out for demo (clears demo user). Continue?',icon:'question',showCancelButton:true}).then(res=>{
+      if(res.isConfirmed){localStorage.removeItem('bpr_user_demo');location.reload()}
+    })
+  })
+}
+
+function openRoomModal(data){
+  document.getElementById('room-form').reset();
+  document.getElementById('room-id').value = data?.id||''
+  document.getElementById('room-title').value = data?.title||''
+  document.getElementById('room-type').value = data?.type||''
+  document.getElementById('room-price').value = data?.price||''
+  document.getElementById('room-capacity').value = data?.capacity||''
+  document.getElementById('room-image').value = data?.image||''
+  document.getElementById('room-desc').value = data?.desc||''
+  new bootstrap.Modal(document.getElementById('roomModal')).show()
+}
+
+function editRoom(id){
+  const rooms = DB.get(DB.roomsKey)
+  const r = rooms.find(x=>x.id==id)
+  if(!r){Swal.fire('Error','Room not found','error');return}
+  openRoomModal(r)
+}
+
+function deleteRoom(id){
+  Swal.fire({title:'Delete room?',text:'This will remove the room permanently from demo storage.',icon:'warning',showCancelButton:true}).then(res=>{
+    if(res.isConfirmed){
+      let rooms = DB.get(DB.roomsKey)
+      rooms = rooms.filter(r=>r.id!=id)
+      DB.set(DB.roomsKey, rooms)
+      addActivity('Deleted a room')
+      refreshAll()
+      Swal.fire('Deleted','Room removed','success')
+    }
+  })
+}
+
+// ---------- Chart ----------
+let overviewChart = null
+function renderChart(){
+  const ctx = document.getElementById('overviewChart')
+  const labels = ['Rooms','Bookings','Rest','Bar']
+  const data = [DB.get(DB.roomsKey).length, 0, DB.get(DB.menuKey).reduce((s,i)=>s+(i.sales||0),0), DB.get(DB.barKey).reduce((s,i)=>s+(i.sales||0),0)]
+  if(overviewChart) overviewChart.destroy()
+  overviewChart = new Chart(ctx, {type:'bar',data:{labels, datasets:[{label:'Overview',data,backgroundColor:['rgba(13,110,253,0.8)','rgba(13,110,253,0.6)','rgba(13,110,253,0.4)','rgba(13,110,253,0.2)']}],}, options:{responsive:true,plugins:{legend:{display:false}}}})
+}
+
+function refreshAll(){renderRooms();renderStats();renderActivity();renderMenu();renderBar();renderExpenses();renderTopRooms();renderChart()}
+
+// search
+document.addEventListener('input', (e)=>{
+  if(e.target.id==='search-room'){
+    const q = e.target.value.toLowerCase()
+    document.querySelectorAll('#rooms-grid .card').forEach(card=>{
+      const txt = card.textContent.toLowerCase()
+      card.closest('.col-12').style.display = txt.includes(q)?'':'none'
+    })
+  }
+})
+
+// initial run
+bindEvents();refreshAll();
+
+// Simulated admin user for demo (replace with real auth)
+if(!localStorage.getItem('bpr_user_demo')){
+  localStorage.setItem('bpr_user_demo', JSON.stringify({name:'Resort Manager',role:'admin'}))
+}
+const user = JSON.parse(localStorage.getItem('bpr_user_demo'))
+document.getElementById('admin-name').textContent = user?.name||'Manager'
+
+// Where to integrate backend:
+// - Replace localStorage reads/writes with AJAX calls to PHP endpoints (e.g. /api/rooms.php?action=list)
+// - Use fetch() to send form data and re-render on success.
+// - Protect admin routes in PHP using sessions and password hashing.
+
+</script>
+</body>
+</html>
